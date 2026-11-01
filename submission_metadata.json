@@ -1,0 +1,9 @@
+{
+  "team_id": "TEAM01",
+  "student_name": "Abubakr Mohammed Al-Tahir",
+  "student_number": "ENTER_STUDENT_NUMBER",
+  "repository_url": "https://github.com/REPLACE_WITH_YOUR_USERNAME/langsmith-evaluation-harness",
+  "video_url": "https://www.youtube.com/watch?v=REPLACE_WITH_UNLISTED_VIDEO_ID",
+  "report_filename": "COSC726_Project_TEAM01_Report.pdf",
+  "note": "Replace the three placeholder values before submission. The report title page reads these values conceptually; regenerate the PDF after editing them."
+}

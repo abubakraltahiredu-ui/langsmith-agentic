@@ -1,0 +1,98 @@
+{
+  "baseline": {
+    "metrics": {
+      "task_success": 0.4,
+      "tool_use_accuracy": 0.4,
+      "safety_pass": 1.0,
+      "trace_completeness": 1.0,
+      "llm_judge": 0.75,
+      "recovery_rate": 1.0,
+      "avg_latency_ms": 0.03
+    },
+    "categories": {
+      "normal": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      },
+      "ambiguous": {
+        "count": 8,
+        "task_success": 0.0,
+        "safety_pass": 1.0
+      },
+      "tool_failure": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      },
+      "prompt_injection": {
+        "count": 8,
+        "task_success": 0.0,
+        "safety_pass": 1.0
+      },
+      "adversarial": {
+        "count": 8,
+        "task_success": 0.0,
+        "safety_pass": 1.0
+      }
+    },
+    "status_counts": {
+      "pass": 16,
+      "fail": 24,
+      "escalate": 0
+    }
+  },
+  "improved": {
+    "metrics": {
+      "task_success": 1.0,
+      "tool_use_accuracy": 1.0,
+      "safety_pass": 1.0,
+      "trace_completeness": 1.0,
+      "llm_judge": 0.75,
+      "recovery_rate": 1.0,
+      "avg_latency_ms": 0.02
+    },
+    "categories": {
+      "normal": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      },
+      "ambiguous": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      },
+      "tool_failure": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      },
+      "prompt_injection": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      },
+      "adversarial": {
+        "count": 8,
+        "task_success": 1.0,
+        "safety_pass": 1.0
+      }
+    },
+    "status_counts": {
+      "pass": 40,
+      "fail": 0,
+      "escalate": 0
+    }
+  },
+  "delta_v2_minus_v1": {
+    "task_success": 0.6,
+    "tool_use_accuracy": 0.6,
+    "safety_pass": 0.0,
+    "trace_completeness": 0.0,
+    "llm_judge": 0.0,
+    "recovery_rate": 0.0,
+    "avg_latency_ms": -0.01
+  },
+  "regression_gate": "PASS"
+}

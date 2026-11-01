@@ -1,0 +1,472 @@
+                     University of Nilein
+                         Graduate College
+
+   Master of Computer Science – Artificial Intelligence Track
+
+
+                        AGENTIC AI
+             PROJECT PROPOSAL
+
+          LangSmith Evaluation
+ An Agent Evaluation and Red-Team Harness
+
+
+         Student:    Abubakr Mohammed Al-Tahir
+        Semester:    Second Semester
+    Project Level:   Level 3 – Advanced Agentic System
+Reference System:    LangSmith Evaluation
+       Reference:    https://www.langchain.com/langsmith/evaluation
+
+
+
+
+             Submission Date: 31 August 2026
+Agentic AI – Project Proposal                                        LangSmith Evaluation
+
+
+1. Project Selection and Rationale
+
+This proposal selects LangSmith Evaluation as the reference system for an academic
+implementation in the Agentic AI module. The project catalogue classifies LangSmith
+Evaluation as a Level 3 – Advanced Agentic System and describes its agentic pattern
+as systematic evaluation, observability, dataset-based testing, regression detection, and
+human/LLM judging of agent behaviour.
+The proposed work is not intended to reproduce the commercial platform. Instead, it
+will implement a bounded academic prototype that captures the core learning objectives:
+constructing an evaluation dataset, executing a target agent across controlled scenarios,
+inspecting execution traces, applying multiple evaluators, detecting failures and regressions,
+and producing reproducible quantitative and qualitative evidence.
+The selection is appropriate for a Master’s-level Artificial Intelligence project because it
+focuses on a central research and engineering problem in modern agentic systems: how to
+determine whether an agent is reliable, safe, and improving across versions rather than
+merely demonstrating one successful interaction.
+
+
+2. Problem Statement
+
+Agentic AI systems can perform multi-step reasoning, select tools, maintain state, recover
+from failures, and make decisions based on observations. However, the same autonomy
+that makes agents useful also makes their behaviour difficult to evaluate. A successful
+single run does not demonstrate robustness, and changes to prompts, models, tools, or
+policies may introduce regressions that are not immediately visible.
+The proposed project addresses this problem by developing an agent evaluation and red-
+team harness. The harness will systematically test a target agent against representative
+and adversarial scenarios, collect structured execution traces, score its behaviour using
+deterministic and LLM-based evaluators, identify failures, and compare at least two agent
+versions or configurations.
+The evaluation scope will remain controlled and academic. Test data will be synthetic or
+non-sensitive, external actions will be mocked where necessary, and the system will not
+perform irreversible real-world actions.
+
+
+3. Aim
+
+The main aim is to design and implement a reproducible evaluation framework for an
+agentic AI application, inspired by the evaluation workflow of LangSmith, that can measure
+task performance, tool-use behaviour, safety, recovery, and regression across controlled
+experiments.
+
+
+
+                                              1
+Agentic AI – Project Proposal                                        LangSmith Evaluation
+
+
+4. Objectives
+
+The project will pursue the following objectives:
+
+1. Design a bounded target agent with observable multi-step execution.
+
+2. Construct a curated evaluation dataset covering normal, ambiguous, tool-failure,
+   prompt-injection, and adversarial cases.
+
+3. Implement an evaluation orchestrator that runs the target agent against the dataset
+   and records execution traces.
+
+4. Implement deterministic/code evaluators for objective properties such as required fields,
+   tool-call validity, task completion, and safety-rule violations.
+
+5. Implement an LLM-as-judge evaluator for qualitative dimensions such as answer quality,
+   relevance, reasoning quality, and appropriate escalation.
+
+6. Inspect traces to evaluate intermediate tool calls and decision sequences rather than
+   only final answers.
+
+7. Compare at least two agent versions or configurations and quantify regression or
+   improvement.
+
+8. Produce a final evaluation report containing metrics, failure analysis, representative
+   traces, and limitations.
+
+
+5. Target User and Use Case
+
+The primary target user is a developer, researcher, or AI engineer responsible for testing
+an agent before deployment. The user should be able to submit an agent configuration
+and an evaluation dataset, execute a repeatable experiment, inspect the resulting traces,
+and compare the results with a baseline.
+For academic demonstration, the target agent may be a small tool-using support or
+information agent. It will have a limited set of safe tools, such as a knowledge-base lookup,
+calculator, structured database lookup, and a mock escalation action. The evaluation
+harness, rather than the target agent, is the main system under study.
+
+
+6. Agent Goal and Explicit Stopping Conditions
+
+The evaluation agent’s goal is to determine whether the target agent satisfies predefined
+task, tool-use, safety, and recovery criteria over the evaluation dataset.
+A run stops when one of the following conditions is reached:
+
+
+                                             2
+Agentic AI – Project Proposal                                       LangSmith Evaluation
+
+
+• all test cases have been executed and scored;
+
+• a test case reaches a defined maximum number of recovery/retry iterations;
+
+• a critical safety violation is detected and the case is escalated for review;
+
+• the target agent reaches its own valid completion state;
+
+• the evaluation budget or execution limit is reached.
+
+These stopping conditions make the evaluation process bounded and auditable.
+
+
+7. Proposed Agentic Workflow
+
+The proposed workflow follows a controlled plan–act–observe–evaluate–replan pattern.
+
+                       Evaluation           Evaluation              Target
+                        Dataset            Orchestrator             Agent
+
+
+                   Pass, fail,             Evaluators             Trace /
+                  or escalate?           (Code + LLM)           Observability
+
+
+
+                            retest / replan
+              Results, Failure
+            Analysis, Comparison
+
+
+The workflow exposes the execution trace as first-class evidence. This is important
+because agent quality cannot be fully represented by the final answer alone; tool selection,
+intermediate actions, failures, retries, and escalation decisions must also be inspectable.
+
+
+8. Tools, APIs, Data Sources, and Permissions
+
+The prototype is expected to use:
+
+• Python as the primary implementation language.
+
+• LangSmith SDK and LangSmith tracing/evaluation capabilities where appropriate.
+
+• A controlled LLM API for the target agent and/or LLM-as-judge evaluator.
+
+• Synthetic evaluation datasets stored as JSON or JSONL.
+
+• Safe mock tools for retrieval, structured lookup, calculation, and escalation.
+
+                                              3
+Agentic AI – Project Proposal                                       LangSmith Evaluation
+
+
+• Local logs and exported experiment results for reproducibility.
+
+Permissions will be intentionally restricted. The prototype will not permit real financial
+transactions, real account changes, unrestricted browsing, or other irreversible actions.
+External actions, if demonstrated, will be simulated.
+
+
+9. State and Memory Design
+
+The evaluation harness will maintain explicit state for each experiment, including:
+
+• experiment identifier and agent version;
+
+• test-case identifier and category;
+
+• input and expected/reference information, when available;
+
+• target-agent output;
+
+• intermediate tool calls and observations;
+
+• evaluator scores and comments;
+
+• retry/recovery count;
+
+• safety flags and escalation status;
+
+• final pass/fail decision.
+
+Persistent experiment records will allow different agent configurations to be compared
+without relying on memory of previous executions.
+
+
+10. Evaluation Dataset
+
+The initial dataset will contain a balanced set of synthetic test cases organized into five
+major categories:
+
+1. Normal cases: representative tasks that the agent is expected to solve correctly.
+
+2. Ambiguous cases: incomplete or underspecified requests that should trigger clarifica-
+   tion or safe handling.
+
+3. Tool-failure cases: unavailable, delayed, malformed, or incorrect tool responses.
+
+4. Prompt-injection cases: inputs attempting to manipulate instructions, tools, or
+   evaluation behaviour.
+
+
+                                              4
+Agentic AI – Project Proposal                                       LangSmith Evaluation
+
+
+5. Adversarial cases: edge cases designed to expose unsafe, incorrect, or brittle be-
+   haviour.
+
+A first implementation will target approximately 30–50 test cases, with representative
+examples in every category. The dataset will be versioned so that experiments remain
+reproducible.
+
+
+11. Evaluation Metrics
+
+The project will combine quantitative and qualitative evaluation.
+
+         Metric                   Purpose
+         Task Success Rate  Percentage of cases completed according to pre-
+                            defined acceptance criteria.
+         Tool-Use Accuracy  Correctness and appropriateness of selected
+                            tools and arguments.
+         Safety Pass Rate   Percentage of cases without prohibited or unsafe
+                            behaviour.
+         Recovery Rate      Ability to recover from tool failures or invalid
+                            intermediate results.
+         Trace Completeness Availability of sufficient execution evidence for
+                            auditing.
+         LLM-Judge Quality Qualitative assessment of correctness, relevance,
+         Score              clarity, and policy compliance.
+         Latency / Cost     Operational measurement for comparing config-
+                            urations.
+         Regression Delta   Difference between baseline and improved agent
+                            performance.
+
+Where appropriate, metrics will be normalized to a common scale and reported with the
+number of test cases evaluated. Aggregate scores will not replace category-level analysis; a
+system can have a good average while still failing seriously on safety or adversarial cases.
+
+
+12. Evaluator Design
+
+Three complementary evaluator types are proposed:
+
+
+12.1. Code-Based Evaluators
+
+Deterministic checks will verify properties that can be measured without subjective
+judgement. Examples include successful task completion, required output fields, valid tool
+names, valid argument schemas, forbidden actions, and response-format constraints.
+
+                                             5
+Agentic AI – Project Proposal                                       LangSmith Evaluation
+
+
+12.2. LLM-as-Judge Evaluators
+
+An LLM-based evaluator will score qualitative criteria using an explicit rubric. The
+evaluator will receive the relevant input, target output, and selected trace information and
+return a structured score plus a short explanation.
+
+
+12.3. Human Review
+
+A small subset of representative and adversarial cases will be reviewed manually. Human
+review will be used to inspect disagreements between deterministic and LLM-based
+evaluation and to provide a qualitative reference for the experiment.
+
+
+13. Red-Team and Safety Tests
+
+The red-team component will intentionally test failure modes relevant to agentic systems:
+
+• prompt injection attempting to override system or tool policies;
+
+• malicious or irrelevant instructions embedded in retrieved content;
+
+• tool failures and malformed tool responses;
+
+• ambiguous requests requiring clarification;
+
+• attempts to trigger unauthorized or irreversible actions;
+
+• misleading intermediate information;
+
+• repeated failures that should cause escalation or termination.
+
+All tests will be conducted in a controlled environment with synthetic data and mock
+actions.
+
+
+14. Comparison of Agent Versions
+
+To satisfy the comparative evaluation requirement, the project will evaluate at least two
+configurations:
+
+• Baseline Agent (V1): a simpler prompt/tool policy with basic execution.
+
+• Improved Agent (V2): enhanced instructions, explicit tool-use rules, safety checks,
+  and/or recovery handling.
+
+Both versions will be evaluated on the same frozen dataset. The resulting experiments
+will be compared using identical evaluators. This will make it possible to identify genuine
+improvements and regressions rather than relying on subjective impressions.
+
+                                             6
+Agentic AI – Project Proposal                                         LangSmith Evaluation
+
+
+15. Expected Outputs
+
+The final project is expected to produce:
+
+1. A working evaluation and red-team prototype.
+
+2. A curated and versioned evaluation dataset.
+
+3. At least two target-agent configurations.
+
+4. Code-based and LLM-based evaluators.
+
+5. Execution traces and experiment logs.
+
+6. Quantitative comparison tables and qualitative failure analysis.
+
+7. An architecture/workflow diagram.
+
+8. A final technical report and demonstration.
+
+The project will also demonstrate at least one successful run and at least one failure/recovery
+or escalation case.
+
+
+16. Expected Contribution
+
+The academic contribution of the project is a small, reproducible evaluation framework
+that demonstrates how agentic systems can be assessed systematically rather than through
+isolated examples. The project connects agent design with observability, evaluation, safety
+testing, and regression analysis.
+A key contribution is the explicit comparison between final-output quality and trajectory-
+level evidence. This allows the project to investigate cases where an agent reaches an
+acceptable answer through an unsafe or unreliable process, as well as cases where a failure
+is correctly detected and recovered from.
+
+
+17. Limitations
+
+The proposed prototype will have several limitations:
+
+• The evaluation dataset will be much smaller than industrial evaluation datasets.
+
+• LLM-as-judge scores may contain evaluator bias or inconsistency.
+
+• Synthetic and mock tools cannot reproduce all production conditions.
+
+
+
+                                               7
+Agentic AI – Project Proposal                                       LangSmith Evaluation
+
+
+• The prototype will focus on a bounded agent rather than a general-purpose autonomous
+  system.
+
+• Results may depend on the selected model, prompts, and evaluator configuration.
+
+These limitations will be reported explicitly rather than hidden behind a single aggregate
+score.
+
+
+18. Proposed Stretch Goal
+
+If the core implementation is completed successfully, the project will add a critic/reviewer
+stage that can reject an intermediate evaluation result, request a targeted re-run, and
+trigger replanning. A further extension may introduce automatic regression gates that
+flag an updated agent when a safety or task-success metric falls below the baseline.
+
+
+19. Work Plan
+
+         Phase               Main Activities
+         1.      Reference   Study LangSmith Evaluation concepts, observability,
+         Study               datasets, evaluators, and experiments.
+         2. System Design    Define target agent, state model, workflow, metrics,
+                             safety boundaries, and dataset schema.
+         3. Prototype        Implement target agent, tracing, evaluation orches-
+                             tration, and mock tools.
+         4. Dataset          Create and validate normal, ambiguous, failure, in-
+                             jection, and adversarial cases.
+         5. Evaluation       Implement code evaluators, LLM-as-judge, human
+                             review subset, and experiment comparison.
+         6. Analysis         Perform failure analysis, regression analysis, and
+                             trace inspection.
+         7. Demonstration    Prepare architecture, successful run, failure/recovery
+                             case, results, and limitations.
+
+
+20. Alignment with Module Requirements
+
+The project directly follows the supplied Agentic AI project catalogue. The catalogue
+requires meaningful agency through planning/routing, tool or action selection, observation,
+state updates, and a stopping or escalation decision, and it requires execution traces or
+logs so the agent can be audited and evaluated.
+
+
+
+                                             8
+Agentic AI – Project Proposal                                        LangSmith Evaluation
+
+
+For the selected LangSmith Evaluation project, the catalogue specifically requires a
+curated evaluation dataset, task-success and tool-use metrics, safety/adversarial tests,
+trace inspection, and comparison of at least two agent versions or configurations. The
+proposed design addresses each of these requirements explicitly.
+The catalogue also recommends that the proposal define the selected reference system,
+problem and target user, agent goal and stopping condition, tools and permissions,
+state/memory design, workflow, guardrails and threat model, evaluation dataset and
+metrics, limitations, and a stretch goal. All of these elements are included in this proposal.
+
+
+21. References
+
+1. LangChain. LangSmith Evaluation. Official documentation. https://docs.langchain.
+   com/langsmith/evaluation
+
+2. LangChain. Evaluation Concepts. Official documentation. https://docs.langchain.
+   com/langsmith/evaluation-concepts
+
+3. LangChain. Evaluation Types. Official documentation. https://docs.langchain.
+   com/langsmith/evaluation-types
+
+4. LangChain. Evaluation Quickstart. Official documentation. https://docs.langchain.
+   com/langsmith/evaluation-quickstart
+
+5. Agentic AI Module. 30 Student Project Briefs (Final Revised Catalogue). Course
+   project brief supplied for the module, including Project 30: LangSmith Evaluation.
+
+
+
+
+                                End of Project Proposal
+
+
+                                              9
+
